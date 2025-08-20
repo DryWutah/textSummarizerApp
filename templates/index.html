@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 AI Text Summarizer</h1>
+        <form id="summarize-form" action="/" method="post">
+            <label for="text_to_summarize">Enter your text below:</label>
+            <textarea name="text_to_summarize" id="text_to_summarize" rows="15" placeholder="Paste your article, report, or any long text here...">{{ original_text }}</textarea>
+            <button id="summarize-button" type="submit" class="button">Summarize</button>
+        </form>
+
+        <div id="loader" class="loader-container">
+            <div class="spinner"></div>
+            <span>Summarizing, please wait...</span>
+        </div>
+
+        {% if summary %}
+        <div>
+            <h2>Summary:</h2>
+            <div class="summary-box">
+                <p>{{ summary }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
